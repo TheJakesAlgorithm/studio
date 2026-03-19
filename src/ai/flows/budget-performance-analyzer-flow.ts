@@ -31,15 +31,15 @@ const OverspendingAreaSchema = z.object({
   difference: z.number().describe('The difference between actual spending and budgeted amount (actual - budgeted).'),
 });
 
-export const BudgetPerformanceAnalyzerInputSchema = z.object({
+const BudgetPerformanceAnalyzerInputSchema = z.object({
   expenses: z.array(ExpenseSchema).describe('A list of all recorded Nairobi City County expenses.'),
   budgetGoals: z.array(BudgetGoalSchema).describe('A list of set budget goals for various categories.'),
 });
 
 export type BudgetPerformanceAnalyzerInput = z.infer<typeof BudgetPerformanceAnalyzerInputSchema>;
 
-export const BudgetPerformanceAnalyzerOutputSchema = z.object({
-  summary: z.string().describe('A concise summary of Nairobi\u0027s budget performance.'),
+const BudgetPerformanceAnalyzerOutputSchema = z.object({
+  summary: z.string().describe('A concise summary of Nairobi\'s budget performance.'),
   overspendingAreas: z.array(OverspendingAreaSchema).describe('A list of specific city categories where overspending occurred.'),
   recommendations: z.array(z.string()).describe('Concrete recommendations for potential adjustments or areas for urban efficiency improvements.'),
 });
