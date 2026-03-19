@@ -1,4 +1,3 @@
-
 "use client";
 
 import { AppShell } from "@/components/layout/shell";
@@ -41,19 +40,19 @@ export default function Dashboard() {
           <div>
             <div className="flex items-center gap-2 text-primary mb-1">
               <MapPin className="h-4 w-4" />
-              <span className="text-xs font-bold uppercase tracking-widest">The Green City in the Sun</span>
+              <span className="text-xs font-bold uppercase tracking-widest text-secondary">Bendera ya Kenya (Proudly Kenyan)</span>
             </div>
             <h2 className="text-3xl font-headline font-bold tracking-tight text-primary">Muhtasari wa Nairobi</h2>
             <p className="text-muted-foreground">Monitoring Nairobi City County spending, MCA salaries, and urban tenders.</p>
           </div>
-          <div className="bg-primary/10 px-4 py-2 rounded-lg flex items-center gap-2 border border-primary/20">
-            <ShieldCheck className="h-5 w-5 text-primary" />
-            <span className="text-sm font-bold text-primary">County Integrity Oversight</span>
+          <div className="bg-secondary/10 px-4 py-2 rounded-lg flex items-center gap-2 border border-secondary/20">
+            <ShieldCheck className="h-5 w-5 text-secondary" />
+            <span className="text-sm font-bold text-secondary">Nairobi Integrity Portal</span>
           </div>
         </div>
 
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-          <Card className="border-l-4 border-l-primary shadow-sm">
+          <Card className="border-l-4 border-l-primary shadow-sm bg-card/50">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">Total City Spending</CardTitle>
               <Wallet className="h-4 w-4 text-muted-foreground" />
@@ -68,19 +67,19 @@ export default function Dashboard() {
               </p>
             </CardContent>
           </Card>
-          <Card className="border-l-4 border-l-secondary shadow-sm">
+          <Card className="border-l-4 border-l-secondary shadow-sm bg-card/50">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">Active City Tenders</CardTitle>
               <Briefcase className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold font-headline">KSh {totalTendersValue.toLocaleString()}</div>
-              <p className="text-xs text-muted-foreground mt-1">
+              <p className="text-xs text-muted-foreground mt-1 text-secondary">
                 Urban development projects
               </p>
             </CardContent>
           </Card>
-          <Card className="border-l-4 border-l-primary shadow-sm">
+          <Card className="border-l-4 border-l-primary shadow-sm bg-card/50">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">Official Payroll</CardTitle>
               <TrendingUp className="h-4 w-4 text-muted-foreground" />
@@ -94,7 +93,7 @@ export default function Dashboard() {
               </p>
             </CardContent>
           </Card>
-          <Card className="border-l-4 border-l-secondary shadow-sm">
+          <Card className="border-l-4 border-l-secondary shadow-sm bg-card/50">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">Fiscal Goals</CardTitle>
               <TrendingDown className="h-4 w-4 text-muted-foreground" />
@@ -109,7 +108,7 @@ export default function Dashboard() {
         </div>
 
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-7">
-          <Card className="lg:col-span-4 shadow-sm overflow-hidden">
+          <Card className="lg:col-span-4 shadow-sm overflow-hidden bg-card/50">
             <CardHeader>
               <CardTitle className="font-headline">Departmental Distribution</CardTitle>
               <CardDescription>Major expenditure across Nairobi City County departments.</CardDescription>
@@ -137,13 +136,13 @@ export default function Dashboard() {
                       content={({ active, payload }) => {
                         if (active && payload && payload.length) {
                           return (
-                            <div className="rounded-lg border bg-background p-2 shadow-sm">
+                            <div className="rounded-lg border bg-background p-2 shadow-xl border-primary/20">
                               <div className="grid grid-cols-2 gap-2">
                                 <div className="flex flex-col">
                                   <span className="text-[0.70rem] uppercase text-muted-foreground">
                                     {payload[0].payload.name}
                                   </span>
-                                  <span className="font-bold text-muted-foreground">
+                                  <span className="font-bold text-primary">
                                     KSh {payload[0].value?.toLocaleString()}
                                   </span>
                                 </div>
@@ -166,7 +165,7 @@ export default function Dashboard() {
             </CardContent>
           </Card>
 
-          <Card className="lg:col-span-3 shadow-sm">
+          <Card className="lg:col-span-3 shadow-sm bg-card/50 border-t-4 border-t-secondary">
             <CardHeader>
               <CardTitle className="font-headline">Hivi Karibuni (Recent)</CardTitle>
               <CardDescription>Latest expenditures from City Hall.</CardDescription>
@@ -185,7 +184,7 @@ export default function Dashboard() {
                         </p>
                         <p className="text-xs text-muted-foreground">{expense.category} • {expense.date}</p>
                       </div>
-                      <div className="ml-auto font-bold text-primary">
+                      <div className="ml-auto font-bold text-secondary">
                         {expense.amount.toLocaleString()}
                       </div>
                     </div>
@@ -199,3 +198,4 @@ export default function Dashboard() {
     </AppShell>
   );
 }
+
