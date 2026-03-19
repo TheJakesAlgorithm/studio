@@ -11,6 +11,7 @@ import {
   Briefcase,
   BrainCircuit,
   MapPin,
+  Map as MapIcon,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -31,6 +32,11 @@ const navItems = [
     title: "Nairobi Dashboard",
     url: "/",
     icon: LayoutDashboard,
+  },
+  {
+    title: "Ramani ya Jiji (Map)",
+    url: "/map",
+    icon: MapIcon,
   },
   {
     title: "Gharama (Expenses)",

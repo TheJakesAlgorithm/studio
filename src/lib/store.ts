@@ -28,11 +28,40 @@ export interface Tender {
   date: string;
 }
 
+export interface Constituency {
+  id: string;
+  name: string;
+  mca: string;
+  population: string;
+  recentProject: string;
+  allocation: number;
+}
+
+const NAIROBI_CONSTITUENCIES: Constituency[] = [
+  { id: "westlands", name: "Westlands", mca: "Hon. Tim Wanyonyi", population: "208,895", recentProject: "Waiyaki Way Drainage", allocation: 45000000 },
+  { id: "dagoretti-n", name: "Dagoretti North", mca: "Hon. Beatrice Elachi", population: "181,365", recentProject: "Kawangware Market Upgrade", allocation: 32000000 },
+  { id: "dagoretti-s", name: "Dagoretti South", mca: "Hon. John Kiarie", population: "178,697", recentProject: "Riruta Health Center", allocation: 28000000 },
+  { id: "langata", name: "Lang'ata", mca: "Hon. Phelix Odiwuor", population: "197,489", recentProject: "Wilson Airport Access Road", allocation: 39000000 },
+  { id: "kibra", name: "Kibra", mca: "Hon. Peter Orero", population: "185,777", recentProject: "Kibera High Street Paving", allocation: 41000000 },
+  { id: "roysambu", name: "Roysambu", mca: "Hon. Augustine Kamande", population: "210,863", recentProject: "Zimmerman Sewerage", allocation: 35000000 },
+  { id: "kasarani", name: "Kasarani", mca: "Hon. Ronald Karauri", population: "269,654", recentProject: "Mwiki Road Rehabilitation", allocation: 52000000 },
+  { id: "ruaraka", name: "Ruaraka", mca: "Hon. Tom Kajwang", population: "192,620", recentProject: "Baba Dogo Industrial Park", allocation: 30000000 },
+  { id: "embakasi-s", name: "Embakasi South", mca: "Hon. Julius Mawathe", population: "187,236", recentProject: "Mukuru Health Post", allocation: 33000000 },
+  { id: "embakasi-n", name: "Embakasi North", mca: "Hon. James Gakuya", population: "181,388", recentProject: "Dandora Stadium Completion", allocation: 48000000 },
+  { id: "embakasi-c", name: "Embakasi Central", mca: "Hon. Benjamin Gathiru", population: "185,948", recentProject: "Kayole Street Lights", allocation: 25000000 },
+  { id: "embakasi-e", name: "Embakasi East", mca: "Hon. Babu Owino", population: "193,114", recentProject: "Donholm Primary School Expansion", allocation: 42000000 },
+  { id: "embakasi-w", name: "Embakasi West", mca: "Hon. George Theuri", population: "187,020", recentProject: "Umoja Market Flooring", allocation: 29000000 },
+  { id: "makadara", name: "Makadara", mca: "Hon. George Aladwa", population: "189,536", recentProject: "Buruburu Library Renovation", allocation: 31000000 },
+  { id: "kamukunji", name: "Kamukunji", mca: "Hon. Yusuf Hassan", population: "211,591", recentProject: "Eastleigh Business Hub Security", allocation: 37000000 },
+  { id: "starehe", name: "Starehe", mca: "Hon. Amos Mwago", population: "194,561", recentProject: "Pangani Housing Phase 1", allocation: 55000000 },
+  { id: "mathare", name: "Mathare", mca: "Hon. Anthony Oluoch", population: "193,416", recentProject: "Mathare Hospital Wing", allocation: 34000000 },
+];
+
 const DEFAULT_EXPENSES: Expense[] = [
   { id: "1", description: "City Hall Maintenance", category: "Infrastructure", amount: 2500000, date: "2024-03-01" },
   { id: "2", description: "Nairobi Revenue System Support", category: "Technology", amount: 5500000, date: "2024-03-05" },
-  { id: "3", description: "MCA Salary - Hon. Sakaja (Gov. Employee)", category: "Salaries", amount: 1200000, date: "2024-03-15", isMP: true },
-  { id: "4", description: "MCA Salary - Hon. Passaris (Gov. Employee)", category: "Salaries", amount: 1200000, date: "2024-03-15", isMP: true },
+  { id: "3", description: "MCA Salary - Hon. Tim Wanyonyi (Gov. Employee)", category: "Salaries", amount: 1200000, date: "2024-03-15", isMP: true },
+  { id: "4", description: "MCA Salary - Hon. Babu Owino (Gov. Employee)", category: "Salaries", amount: 1200000, date: "2024-03-15", isMP: true },
   { id: "5", description: "Kanjo Inspectorate Uniforms", category: "Security", amount: 4500000, date: "2024-03-20" },
   { id: "6", description: "Dandora Dumpsite Management", category: "Environment", amount: 8200000, date: "2024-03-22" },
 ];
@@ -100,6 +129,7 @@ export function useFiscalStore() {
     expenses,
     goals,
     tenders,
+    constituencies: NAIROBI_CONSTITUENCIES,
     addExpense,
     removeExpense,
     addGoal,
