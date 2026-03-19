@@ -3,13 +3,12 @@
 
 import * as React from "react";
 import {
-  BarChart3,
   CreditCard,
   LayoutDashboard,
-  PieChart,
   Target,
   Sparkles,
   ShieldCheck,
+  Briefcase,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -42,6 +41,11 @@ const navItems = [
     icon: Target,
   },
   {
+    title: "Gov. Tenders",
+    url: "/tenders",
+    icon: Briefcase,
+  },
+  {
     title: "AI Analysis",
     url: "/analysis",
     icon: Sparkles,
@@ -62,8 +66,8 @@ export function AppSidebar() {
                   <ShieldCheck className="size-5" />
                 </div>
                 <div className="grid flex-1 text-left text-sm leading-tight">
-                  <span className="truncate font-headline font-semibold text-lg text-primary">FiscalWatch</span>
-                  <span className="truncate text-xs text-muted-foreground">Gov Integrity Portal</span>
+                  <span className="truncate font-headline font-semibold text-lg text-primary">Pesa Yetu</span>
+                  <span className="truncate text-xs text-muted-foreground">Gov. Transparency Hub</span>
                 </div>
               </Link>
             </SidebarMenuButton>

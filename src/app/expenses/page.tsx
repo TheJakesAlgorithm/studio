@@ -2,7 +2,7 @@
 "use client";
 
 import { AppShell } from "@/components/layout/shell";
-import { useFiscalStore, Expense } from "@/lib/store";
+import { useFiscalStore } from "@/lib/store";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -25,7 +25,7 @@ import {
   DialogTrigger 
 } from "@/components/ui/dialog";
 import { useState } from "react";
-import { PlusCircle, Trash2, Filter } from "lucide-react";
+import { PlusCircle, Trash2, Filter, UserRound } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 
 export default function ExpensesPage() {
@@ -65,21 +65,21 @@ export default function ExpensesPage() {
       <div className="flex flex-col gap-8">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-3xl font-headline font-bold tracking-tight text-primary">Expenses</h2>
-            <p className="text-muted-foreground">Manage and track all government departmental costs.</p>
+            <h2 className="text-3xl font-headline font-bold tracking-tight text-primary">Gharama (Expenses)</h2>
+            <p className="text-muted-foreground">Manage and track all government departmental costs in KSh.</p>
           </div>
           <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
             <DialogTrigger asChild>
               <Button className="font-medium shadow-sm">
                 <PlusCircle className="mr-2 h-4 w-4" />
-                Add Expense
+                Add Record
               </Button>
             </DialogTrigger>
             <DialogContent className="sm:max-w-[425px]">
               <DialogHeader>
                 <DialogTitle className="font-headline">New Expense Record</DialogTitle>
                 <DialogDescription>
-                  Enter details for the new expenditure. This will be tracked in the dashboard.
+                  Enter details for the new expenditure. Use "MP Salary" in description to auto-highlight.
                 </DialogDescription>
               </DialogHeader>
               <form onSubmit={handleSubmit} className="grid gap-4 py-4">
@@ -89,7 +89,7 @@ export default function ExpensesPage() {
                     id="description" 
                     value={formData.description} 
                     onChange={(e) => setFormData({ ...formData, description: e.target.value })} 
-                    placeholder="e.g. Office Supplies" 
+                    placeholder="e.g. MP Salary - Hon. Mutua" 
                   />
                 </div>
                 <div className="grid gap-2">
@@ -98,18 +98,18 @@ export default function ExpensesPage() {
                     id="category" 
                     value={formData.category} 
                     onChange={(e) => setFormData({ ...formData, category: e.target.value })} 
-                    placeholder="e.g. Technology" 
+                    placeholder="e.g. Salaries" 
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div className="grid gap-2">
-                    <Label htmlFor="amount">Amount ($)</Label>
+                    <Label htmlFor="amount">Amount (KSh)</Label>
                     <Input 
                       id="amount" 
                       type="number" 
                       value={formData.amount} 
                       onChange={(e) => setFormData({ ...formData, amount: e.target.value })} 
-                      placeholder="0.00" 
+                      placeholder="0" 
                     />
                   </div>
                   <div className="grid gap-2">
@@ -148,7 +148,7 @@ export default function ExpensesPage() {
                   <TableHead>Date</TableHead>
                   <TableHead>Description</TableHead>
                   <TableHead>Category</TableHead>
-                  <TableHead className="text-right">Amount</TableHead>
+                  <TableHead className="text-right">Amount (KSh)</TableHead>
                   <TableHead className="text-right w-[50px]"></TableHead>
                 </TableRow>
               </TableHeader>
@@ -156,21 +156,30 @@ export default function ExpensesPage() {
                 {expenses.length === 0 ? (
                   <TableRow>
                     <TableCell colSpan={5} className="text-center py-10 text-muted-foreground">
-                      No expenses found. Start by adding one.
+                      No records found. Start by adding one.
                     </TableCell>
                   </TableRow>
                 ) : (
                   expenses.map((expense) => (
-                    <TableRow key={expense.id}>
+                    <TableRow key={expense.id} className={expense.isMP ? "bg-primary/5" : ""}>
                       <TableCell className="font-medium">{expense.date}</TableCell>
-                      <TableCell>{expense.description}</TableCell>
+                      <TableCell>
+                        <div className="flex flex-col">
+                          <span>{expense.description}</span>
+                          {expense.isMP && (
+                            <span className="text-[10px] font-bold text-primary flex items-center gap-1 mt-0.5">
+                              <UserRound className="h-3 w-3" /> GOVERNMENT OFFICIAL
+                            </span>
+                          )}
+                        </div>
+                      </TableCell>
                       <TableCell>
                         <Badge variant="secondary" className="bg-secondary/10 text-secondary hover:bg-secondary/20">
                           {expense.category}
                         </Badge>
                       </TableCell>
                       <TableCell className="text-right font-bold text-primary">
-                        ${expense.amount.toLocaleString()}
+                        {expense.amount.toLocaleString()}
                       </TableCell>
                       <TableCell className="text-right">
                         <Button 

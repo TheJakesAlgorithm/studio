@@ -3,8 +3,8 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'FiscalWatch - Government Expense Tracker',
-  description: 'An app that keeps track of government expenses and recommends budgeting with AI.',
+  title: 'Pesa Yetu - Kenyan Gov Expense Tracker',
+  description: 'An app that keeps track of Kenyan government expenses, MP salaries, and tenders with AI oversight.',
 };
 
 export default function RootLayout({

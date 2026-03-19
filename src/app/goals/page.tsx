@@ -49,8 +49,8 @@ export default function GoalsPage() {
     <AppShell>
       <div className="flex flex-col gap-8">
         <div>
-          <h2 className="text-3xl font-headline font-bold tracking-tight text-primary">Budget Goals</h2>
-          <p className="text-muted-foreground">Define fiscal targets and spending limits per category.</p>
+          <h2 className="text-3xl font-headline font-bold tracking-tight text-primary">Malengo ya Bajeti (Budget Goals)</h2>
+          <p className="text-muted-foreground">Define fiscal targets and spending limits per category in KSh.</p>
         </div>
 
         <div className="grid gap-8 lg:grid-cols-3">
@@ -71,13 +71,13 @@ export default function GoalsPage() {
                   />
                 </div>
                 <div className="grid gap-2">
-                  <Label htmlFor="limit">Spending Limit ($)</Label>
+                  <Label htmlFor="limit">Spending Limit (KSh)</Label>
                   <Input 
                     id="limit" 
                     type="number" 
                     value={formData.limitAmount} 
                     onChange={(e) => setFormData({ ...formData, limitAmount: e.target.value })} 
-                    placeholder="0.00" 
+                    placeholder="0" 
                   />
                 </div>
                 <div className="grid gap-2">
@@ -129,7 +129,7 @@ export default function GoalsPage() {
                             <CheckCircle2 className="h-4 w-4 text-secondary" />
                           )}
                         </CardTitle>
-                        <CardDescription>{goal.timePeriod} Limit: ${goal.limitAmount.toLocaleString()}</CardDescription>
+                        <CardDescription>{goal.timePeriod} Limit: KSh {goal.limitAmount.toLocaleString()}</CardDescription>
                       </div>
                       <Button 
                         variant="ghost" 
@@ -142,14 +142,14 @@ export default function GoalsPage() {
                     </CardHeader>
                     <CardContent className="space-y-3">
                       <div className="flex items-center justify-between text-sm">
-                        <span>Spent: <span className="font-bold">${spent.toLocaleString()}</span></span>
+                        <span>Spent: <span className="font-bold">KSh {spent.toLocaleString()}</span></span>
                         <span className={isOver ? "text-destructive font-bold" : "text-secondary font-bold"}>
                           {percentage.toFixed(0)}%
                         </span>
                       </div>
                       <Progress value={percentage} className={isOver ? "[&>div]:bg-destructive" : "[&>div]:bg-secondary"} />
                       {isOver && (
-                        <p className="text-xs text-destructive font-medium">Over budget by ${(spent - goal.limitAmount).toLocaleString()}</p>
+                        <p className="text-xs text-destructive font-medium">Over budget by KSh {(spent - goal.limitAmount).toLocaleString()}</p>
                       )}
                     </CardContent>
                   </Card>

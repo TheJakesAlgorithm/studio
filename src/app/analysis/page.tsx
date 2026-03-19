@@ -41,8 +41,8 @@ export default function AnalysisPage() {
       <div className="flex flex-col gap-8">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h2 className="text-3xl font-headline font-bold tracking-tight text-primary">AI Budget Analyst</h2>
-            <p className="text-muted-foreground">Deep analysis of spending patterns vs. established goals.</p>
+            <h2 className="text-3xl font-headline font-bold tracking-tight text-primary">Uchambuzi wa AI (AI Analysis)</h2>
+            <p className="text-muted-foreground">Deep analysis of Kenyan spending patterns vs. goals.</p>
           </div>
           <Button 
             onClick={runAnalysis} 
@@ -64,9 +64,9 @@ export default function AnalysisPage() {
             <div className="bg-primary/10 p-4 rounded-full mb-4">
               <BrainCircuit className="h-10 w-10 text-primary" />
             </div>
-            <h3 className="text-xl font-headline font-semibold mb-2">Ready to analyze</h3>
+            <h3 className="text-xl font-headline font-semibold mb-2">Tayari Kuchanganua</h3>
             <p className="text-muted-foreground max-w-md mx-auto">
-              Our AI analyst will evaluate your current expenses against defined budget goals to identify efficiencies and overspending.
+              Our AI analyst will evaluate your current expenses in KSh against defined budget goals to identify efficiencies.
             </p>
           </div>
         )}
@@ -110,11 +110,11 @@ export default function AnalysisPage() {
                         <div key={idx} className="p-4 rounded-lg bg-destructive/5 border border-destructive/10">
                           <div className="flex justify-between items-start mb-2">
                             <span className="font-bold text-destructive">{area.category}</span>
-                            <Badge variant="destructive">-${area.difference.toLocaleString()}</Badge>
+                            <Badge variant="destructive">- KSh {area.difference.toLocaleString()}</Badge>
                           </div>
                           <div className="text-xs text-muted-foreground grid grid-cols-2 gap-2 mt-2">
-                            <span>Budgeted: ${area.budgetedAmount.toLocaleString()}</span>
-                            <span>Actual: ${area.actualSpending.toLocaleString()}</span>
+                            <span>Budgeted: KSh {area.budgetedAmount.toLocaleString()}</span>
+                            <span>Actual: KSh {area.actualSpending.toLocaleString()}</span>
                           </div>
                         </div>
                       ))
