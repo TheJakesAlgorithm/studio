@@ -1,0 +1,17 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "hero-finance",
+      "description": "Financial data visualization",
+      "imageUrl": "https://picsum.photos/seed/fiscal1/1200/600",
+      "imageHint": "finance data"
+    },
+    {
+      "id": "dashboard-preview",
+      "description": "Government budget overview",
+      "imageUrl": "https://picsum.photos/seed/fiscal2/800/600",
+      "imageHint": "dashboard charts"
+    }
+  ]
+}
