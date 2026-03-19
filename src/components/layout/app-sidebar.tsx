@@ -1,4 +1,3 @@
-
 "use client";
 
 import * as React from "react";
@@ -9,6 +8,7 @@ import {
   Sparkles,
   ShieldCheck,
   Briefcase,
+  BrainCircuit,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -49,6 +49,11 @@ const navItems = [
     title: "AI Analysis",
     url: "/analysis",
     icon: Sparkles,
+  },
+  {
+    title: "Ask AI",
+    url: "/ask-ai",
+    icon: BrainCircuit,
   },
 ];
 
@@ -95,7 +100,7 @@ export function AppSidebar() {
       <SidebarFooter className="border-t p-4">
         <div className="flex items-center gap-2 text-xs text-muted-foreground px-2">
           <div className="h-2 w-2 rounded-full bg-secondary" />
-          <span>System Stable</span>
+          <span>Gemini API Active</span>
         </div>
       </SidebarFooter>
       <SidebarRail />
