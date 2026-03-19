@@ -4,7 +4,7 @@
 import { AppShell } from "@/components/layout/shell";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { useFiscalStore } from "@/lib/store";
-import { CreditCard, TrendingDown, TrendingUp, Wallet, ArrowUpRight, ShieldCheck, Briefcase } from "lucide-react";
+import { CreditCard, TrendingDown, TrendingUp, Wallet, ArrowUpRight, ShieldCheck, Briefcase, MapPin } from "lucide-react";
 import { 
   Bar, 
   BarChart, 
@@ -39,66 +39,70 @@ export default function Dashboard() {
       <div className="flex flex-col gap-8">
         <div className="flex justify-between items-end">
           <div>
-            <h2 className="text-3xl font-headline font-bold tracking-tight text-primary">Muhtasari wa Fedha</h2>
-            <p className="text-muted-foreground">Monitor Kenyan government spending, MP salaries, and tenders.</p>
+            <div className="flex items-center gap-2 text-primary mb-1">
+              <MapPin className="h-4 w-4" />
+              <span className="text-xs font-bold uppercase tracking-widest">The Green City in the Sun</span>
+            </div>
+            <h2 className="text-3xl font-headline font-bold tracking-tight text-primary">Muhtasari wa Nairobi</h2>
+            <p className="text-muted-foreground">Monitoring Nairobi City County spending, MCA salaries, and urban tenders.</p>
           </div>
           <div className="bg-primary/10 px-4 py-2 rounded-lg flex items-center gap-2 border border-primary/20">
             <ShieldCheck className="h-5 w-5 text-primary" />
-            <span className="text-sm font-bold text-primary">Public Integrity Oversight</span>
+            <span className="text-sm font-bold text-primary">County Integrity Oversight</span>
           </div>
         </div>
 
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           <Card className="border-l-4 border-l-primary shadow-sm">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Total Spending</CardTitle>
+              <CardTitle className="text-sm font-medium">Total City Spending</CardTitle>
               <Wallet className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold font-headline">KSh {totalSpending.toLocaleString()}</div>
               <p className="text-xs text-muted-foreground flex items-center gap-1 mt-1">
                 <span className="text-secondary flex items-center">
-                  <ArrowUpRight className="h-3 w-3" /> +12.5%
+                  <ArrowUpRight className="h-3 w-3" /> +8.2%
                 </span>
-                from last month
+                from last quarter
               </p>
             </CardContent>
           </Card>
           <Card className="border-l-4 border-l-secondary shadow-sm">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Active Tenders</CardTitle>
+              <CardTitle className="text-sm font-medium">Active City Tenders</CardTitle>
               <Briefcase className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold font-headline">KSh {totalTendersValue.toLocaleString()}</div>
               <p className="text-xs text-muted-foreground mt-1">
-                Value across {tenders.length} major projects
+                Urban development projects
               </p>
             </CardContent>
           </Card>
           <Card className="border-l-4 border-l-primary shadow-sm">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Avg. Salary Cost</CardTitle>
+              <CardTitle className="text-sm font-medium">Official Payroll</CardTitle>
               <TrendingUp className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold font-headline">
-                KSh {(spendingByCategory["Salaries"] / (expenses.filter(e => e.category === "Salaries").length || 1)).toLocaleString(undefined, { maximumFractionDigits: 0 })}
+                KSh {(spendingByCategory["Salaries"] || 0).toLocaleString()}
               </div>
               <p className="text-xs text-muted-foreground mt-1 text-secondary font-medium">
-                Official payroll monitoring
+                County Executive Monitoring
               </p>
             </CardContent>
           </Card>
           <Card className="border-l-4 border-l-secondary shadow-sm">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Goals Set</CardTitle>
+              <CardTitle className="text-sm font-medium">Fiscal Goals</CardTitle>
               <TrendingDown className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold font-headline">{goals.length}</div>
               <p className="text-xs text-muted-foreground mt-1">
-                Fiscal targets active
+                Urban budget limits set
               </p>
             </CardContent>
           </Card>
@@ -107,8 +111,8 @@ export default function Dashboard() {
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-7">
           <Card className="lg:col-span-4 shadow-sm overflow-hidden">
             <CardHeader>
-              <CardTitle className="font-headline">Spending Distribution</CardTitle>
-              <CardDescription>Major expenditure across departments in KSh.</CardDescription>
+              <CardTitle className="font-headline">Departmental Distribution</CardTitle>
+              <CardDescription>Major expenditure across Nairobi City County departments.</CardDescription>
             </CardHeader>
             <CardContent className="pl-2">
               <div className="h-[300px] w-full mt-4">
@@ -165,24 +169,28 @@ export default function Dashboard() {
           <Card className="lg:col-span-3 shadow-sm">
             <CardHeader>
               <CardTitle className="font-headline">Hivi Karibuni (Recent)</CardTitle>
-              <CardDescription>Latest expenditures recorded.</CardDescription>
+              <CardDescription>Latest expenditures from City Hall.</CardDescription>
             </CardHeader>
             <CardContent>
               <div className="space-y-6">
-                {recentExpenses.map((expense) => (
-                  <div key={expense.id} className="flex items-center">
-                    <div className="space-y-1">
-                      <p className={`text-sm font-medium leading-none ${expense.isMP ? 'text-primary' : ''}`}>
-                        {expense.description}
-                        {expense.isMP && " (MP)"}
-                      </p>
-                      <p className="text-xs text-muted-foreground">{expense.category} • {expense.date}</p>
+                {recentExpenses.length === 0 ? (
+                  <p className="text-sm text-muted-foreground italic">No recent transactions recorded.</p>
+                ) : (
+                  recentExpenses.map((expense) => (
+                    <div key={expense.id} className="flex items-center">
+                      <div className="space-y-1">
+                        <p className={`text-sm font-medium leading-none ${expense.isMP ? 'text-primary' : ''}`}>
+                          {expense.description}
+                          {expense.isMP && " (MCA)"}
+                        </p>
+                        <p className="text-xs text-muted-foreground">{expense.category} • {expense.date}</p>
+                      </div>
+                      <div className="ml-auto font-bold text-primary">
+                        {expense.amount.toLocaleString()}
+                      </div>
                     </div>
-                    <div className="ml-auto font-bold text-primary">
-                      {expense.amount.toLocaleString()}
-                    </div>
-                  </div>
-                ))}
+                  ))
+                )}
               </div>
             </CardContent>
           </Card>

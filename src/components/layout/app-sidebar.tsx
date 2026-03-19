@@ -1,3 +1,4 @@
+
 "use client";
 
 import * as React from "react";
@@ -9,6 +10,7 @@ import {
   ShieldCheck,
   Briefcase,
   BrainCircuit,
+  MapPin,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -26,12 +28,12 @@ import {
 
 const navItems = [
   {
-    title: "Dashboard",
+    title: "Nairobi Dashboard",
     url: "/",
     icon: LayoutDashboard,
   },
   {
-    title: "Expenses",
+    title: "Gharama (Expenses)",
     url: "/expenses",
     icon: CreditCard,
   },
@@ -41,7 +43,7 @@ const navItems = [
     icon: Target,
   },
   {
-    title: "Gov. Tenders",
+    title: "City Tenders",
     url: "/tenders",
     icon: Briefcase,
   },
@@ -68,11 +70,11 @@ export function AppSidebar() {
             <SidebarMenuButton size="lg" asChild>
               <Link href="/">
                 <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-                  <ShieldCheck className="size-5" />
+                  <MapPin className="size-5" />
                 </div>
                 <div className="grid flex-1 text-left text-sm leading-tight">
                   <span className="truncate font-headline font-semibold text-lg text-primary">Pesa Yetu</span>
-                  <span className="truncate text-xs text-muted-foreground">Gov. Transparency Hub</span>
+                  <span className="truncate text-xs text-muted-foreground">Nairobi County Hub</span>
                 </div>
               </Link>
             </SidebarMenuButton>
@@ -100,7 +102,7 @@ export function AppSidebar() {
       <SidebarFooter className="border-t p-4">
         <div className="flex items-center gap-2 text-xs text-muted-foreground px-2">
           <div className="h-2 w-2 rounded-full bg-secondary" />
-          <span>Gemini API Active</span>
+          <span>Nairobi Oversight Active</span>
         </div>
       </SidebarFooter>
       <SidebarRail />
